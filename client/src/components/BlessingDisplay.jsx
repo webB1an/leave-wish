@@ -9,8 +9,9 @@ export function BlessingDisplay({ blessings, onBlessingClick }) {
             left: `${blessing.x}%`,
             top: `${blessing.y}%`,
             color: blessing.color,
-            textShadow: '0 2px 4px rgba(0,0,0,0.5)',
+            textShadow: '0 2px 8px rgba(0,0,0,0.8), 0 0 16px rgba(0,0,0,0.6)',
             whiteSpace: 'nowrap',
+            fontWeight: 500,
           }}
           onClick={(e) => {
             // Visual feedback on click

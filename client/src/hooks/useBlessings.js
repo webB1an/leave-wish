@@ -25,7 +25,15 @@ const PHASE_CONFIGS = {
   celebration: { maxDisplay: 60, interval: 300 },    // 新年庆祝
 };
 
-const BLESSING_COLORS = [COLORS.GOLD, COLORS.WHITE, COLORS.CYAN, COLORS.PURPLE];
+const BLESSING_COLORS = [
+  '#FBBF24', // Gold (matches --primary-gold)
+  '#FB7185', // Rose (matches --accent-rose)
+  '#34D399', // Green
+  '#A78BFA', // Purple
+  '#60A5FA', // Blue
+  '#F472B6', // Pink
+  '#FEF3C7', // Warm white
+];
 const SIZE_CLASSES = ['text-base', 'text-lg', 'text-xl'];
 
 export function useBlessings(phase = 'normal') {

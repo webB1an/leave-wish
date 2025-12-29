@@ -28,23 +28,23 @@ export const COLORS = {
 
 // 背景渐变色配置（从10天开始逐渐变化，使用 Tailwind 类名）
 export const BACKGROUND_GRADIENTS = {
-  // 默认和每日阶段 - 逐渐从深蓝色向紫红色过渡
-  normal: 'from-slate-900 via-indigo-950 to-slate-900',
-  day10: 'from-slate-900 via-indigo-950 to-slate-900',
-  day9: 'from-slate-900 via-indigo-900 to-slate-900',
-  day8: 'from-slate-900 via-violet-950 to-slate-900',
-  day7: 'from-slate-900 via-violet-900 to-slate-900',
-  day6: 'from-slate-900 via-purple-950 to-slate-900',
-  day5: 'from-slate-900 via-purple-900 to-slate-900',
-  day4: 'from-slate-900 via-fuchsia-950 to-slate-900',
-  day3: 'from-slate-900 via-fuchsia-900 to-slate-900',
-  day2: 'from-slate-900 via-pink-950 to-slate-900',
-  day1: 'from-slate-900 via-pink-900 to-slate-900',
+  // 默认和每日阶段 - 使用更暗的黑色基调确保文字清晰
+  normal: 'from-black via-slate-950 to-slate-900',
+  day10: 'from-black via-slate-950 to-slate-900',
+  day9: 'from-black via-slate-900 to-slate-900',
+  day8: 'from-black via-indigo-950 to-slate-900',
+  day7: 'from-black via-indigo-900 to-slate-900',
+  day6: 'from-black via-violet-950 to-slate-900',
+  day5: 'from-black via-violet-900 to-slate-900',
+  day4: 'from-black via-purple-950 to-slate-900',
+  day3: 'from-black via-purple-900 to-slate-900',
+  day2: 'from-black via-fuchsia-950 to-slate-900',
+  day1: 'from-black via-fuchsia-900 to-slate-900',
   // 最后时刻阶段 - 更强烈的颜色变化
-  lastHour: 'from-slate-900 via-purple-900 to-indigo-900',
-  lastMinute: 'from-indigo-900 via-red-900 to-slate-900',
-  lastTenSeconds: 'from-red-900 via-orange-900 to-slate-900',
-  celebration: 'from-red-600 via-yellow-600 to-red-900'
+  lastHour: 'from-slate-950 via-purple-900 to-indigo-900',
+  lastMinute: 'from-slate-900 via-red-900 to-indigo-950',
+  lastTenSeconds: 'from-red-800 via-orange-700 to-rose-900',
+  celebration: 'from-red-900 via-orange-800 to-rose-900'
 };
 
 // Firework colors
