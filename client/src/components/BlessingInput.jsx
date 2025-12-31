@@ -4,6 +4,7 @@ export function BlessingInput({ onSubmit, loading, error, onClearError }) {
   const [text, setText] = useState('');
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const clearErrorRef = useRef(onClearError);
   clearErrorRef.current = onClearError;
 
@@ -56,14 +57,16 @@ export function BlessingInput({ onSubmit, loading, error, onClearError }) {
       )}
 
       {/* Enhanced Input Group with better contrast */}
-      <form onSubmit={handleSubmit} className="relative flex items-stretch mb-3 group">
+      <form onSubmit={handleSubmit} className={`relative flex items-stretch mb-3 group transition-opacity duration-300 ${isFocused ? 'opacity-100' : 'opacity-50 hover:opacity-80'}`}>
         <div className="relative w-full">
           {/* Input back panel for contrast */}
-          <div className="absolute -inset-2 bg-black/40 rounded-full blur-xl opacity-60 group-hover:opacity-80 transition-opacity" />
+          <div className={`absolute -inset-2 bg-black/40 rounded-full blur-xl transition-opacity ${isFocused ? 'opacity-80' : 'opacity-40'}`} />
           <input
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             placeholder="写下你的新年祝福..."
             maxLength={20}
             className="relative w-full bg-black/40 hover:bg-black/50 transition-all duration-300 backdrop-blur-lg
@@ -74,7 +77,7 @@ export function BlessingInput({ onSubmit, loading, error, onClearError }) {
           />
 
           {/* Character counter - Visibility toggle */}
-          <span className={`absolute top-1/2 -translate-y-1/2 right-24 text-xs transition-all duration-200 ${text ? 'opacity-100' : 'opacity-0'} ${charColor} drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]`}>
+          <span className={`absolute top-1/2 -translate-y-1/2 right-6 text-xs transition-all duration-200 ${text ? 'opacity-100' : 'opacity-0'} ${charColor} drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]`}>
             {charCount} / 20
           </span>
         </div>

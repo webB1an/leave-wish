@@ -58,12 +58,20 @@ export function useBlessings(phase = 'normal') {
     return PHASE_CONFIGS[phaseRef.current] || PHASE_CONFIGS.normal;
   }, []);
 
-  // Generate random display properties - 扩大范围避免重叠
-  const generateDisplayProps = useCallback(() => {
+  // Generate random display properties - 根据文本长度动态计算位置
+  const generateDisplayProps = useCallback((textLength = 10) => {
+    // 根据文本长度计算 x 坐标的最大值
+    // 每个字符大约占 2-3% 宽度（取决于字体大小）
+    // 保守估计：每个字符占 3%，长文本需要更小的 maxX
+    const charWidth = 3; // 每个字符约占屏幕宽度的 3%
+    const estimatedWidth = textLength * charWidth;
+    const maxX = Math.max(5, 95 - estimatedWidth); // 确保不超出右边界，最小留 5%
+    const minX = 2;
+
     return {
       displayId: `${Date.now()}-${Math.random()}`,
-      x: 2 + Math.random() * 96, // 2% - 98% 全屏水平范围
-      y: 2 + Math.random() * 88, // 2% - 90% 全屏垂直范围
+      x: minX + Math.random() * (maxX - minX), // 根据文本长度动态计算水平范围
+      y: 5 + Math.random() * 80, // 5% - 85% 垂直范围，避开顶部标题和底部输入框
       color: BLESSING_COLORS[Math.floor(Math.random() * BLESSING_COLORS.length)],
       sizeClass: SIZE_CLASSES[Math.floor(Math.random() * SIZE_CLASSES.length)],
       timestamp: Date.now(),
@@ -73,9 +81,10 @@ export function useBlessings(phase = 'normal') {
   // Add blessing to display
   const addBlessingToDisplay = useCallback((blessing) => {
     setDisplayBlessings(prev => {
+      const textLength = blessing.text?.length || 10;
       const newBlessing = {
         ...blessing,
-        ...generateDisplayProps(),
+        ...generateDisplayProps(textLength),
       };
 
       const updated = [...prev, newBlessing];

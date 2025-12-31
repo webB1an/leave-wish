@@ -57,7 +57,7 @@ function App() {
   }, []);
 
   return (
-    <div className={`relative min-h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-gradient-to-b ${bgGradient} ${isMounted ? 'bg-grainy' : ''} transition-all duration-[3000ms] ease-in-out ${timeLeft.phase === 'lastTenSeconds' ? 'animate-bg-shimmer' : ''}`}>
+    <div className={`relative min-h-dvh w-full flex flex-col items-center overflow-hidden bg-gradient-to-b ${bgGradient} ${isMounted ? 'bg-grainy' : ''} transition-all duration-[3000ms] ease-in-out ${timeLeft.phase === 'lastTenSeconds' ? 'animate-bg-shimmer' : ''}`}>
 
       {/* Ambient background layers - Reduced opacity for better text readability */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
