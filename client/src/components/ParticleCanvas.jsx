@@ -70,11 +70,20 @@ class Rocket {
   }
 }
 
-export function ParticleCanvas({ phase }) {
+export function ParticleCanvas({ phase, holiday }) {
   const canvasRef = useRef(null);
   const rocketsRef = useRef([]);
   const sparksRef = useRef([]);
   const animationRef = useRef(null);
+
+  // 判断是否应该显示烟花（仅春节和元旦最后一天及庆祝阶段）
+  const shouldShowFireworks = () => {
+    if (!holiday) return false;
+    const isNewYearOrSpring = holiday.id === 'new_year' || holiday.id === 'spring_festival';
+    if (!isNewYearOrSpring) return false;
+    // day1 阶段表示距离节日不到1天，celebration 表示节日当天
+    return phase === 'day1' || phase === 'lastHour' || phase === 'lastMinute' || phase === 'lastTenSeconds' || phase === 'celebration';
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -91,12 +100,16 @@ export function ParticleCanvas({ phase }) {
     resizeCanvas();
 
     const getSpawnChance = (phase) => {
+      // 如果不应该显示烟花，返回 0
+      if (!shouldShowFireworks()) return 0;
+
       switch (phase) {
+        case 'day1': return 0.02;
         case 'lastHour': return 0.05;
         case 'lastMinute': return 0.1;
         case 'lastTenSeconds': return 0.2;
         case 'celebration': return 0.4;
-        default: return 0.02;
+        default: return 0;
       }
     };
 

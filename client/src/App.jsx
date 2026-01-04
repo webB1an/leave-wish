@@ -113,7 +113,7 @@ function App() {
       )}
 
       {/* Particle Background (Fireworks) */}
-      <ParticleCanvas phase={timeLeft.phase} />
+      <ParticleCanvas phase={timeLeft.phase} holiday={holiday} />
 
       {/* Floating Blessings */}
       <BlessingDisplay
