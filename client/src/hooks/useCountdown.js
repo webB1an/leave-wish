@@ -1,15 +1,24 @@
-import { useState, useEffect, useCallback } from 'react';
-import { TARGET_DATE } from '../constants';
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { getHolidayStatus } from '../utils/holidays';
 
+/**
+ * 倒计时 Hook - 支持智能节假日切换
+ * @param {Date} [overrideTargetDate] 可选的覆盖目标日期
+ * @returns {Object} 倒计时信息和节假日状态
+ */
 export function useCountdown(overrideTargetDate = null) {
-  const [targetDate, setTargetDate] = useState(overrideTargetDate || TARGET_DATE);
+  // 获取节假日状态
+  const holidayStatus = useMemo(() => getHolidayStatus(), []);
+
+  const [targetDate, setTargetDate] = useState(overrideTargetDate || holidayStatus.targetDate);
+  const [holiday, setHoliday] = useState(holidayStatus.holiday);
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
     minutes: 0,
     seconds: 0,
     total: 0,
-    isNewYear: false,
+    isHoliday: false,
     phase: 'normal',
   });
 
@@ -20,9 +29,38 @@ export function useCountdown(overrideTargetDate = null) {
     }
   }, [overrideTargetDate]);
 
+  // 每分钟检查一次节假日状态（处理跨节日边界）
+  useEffect(() => {
+    const checkHoliday = () => {
+      const status = getHolidayStatus();
+      if (status.holiday.id !== holiday.id) {
+        setHoliday(status.holiday);
+        setTargetDate(status.targetDate);
+      }
+    };
+
+    const holidayChecker = setInterval(checkHoliday, 60000);
+    return () => clearInterval(holidayChecker);
+  }, [holiday.id]);
+
   const calculateTimeLeft = useCallback(() => {
     const now = new Date();
+    const status = getHolidayStatus(now);
     const diff = targetDate.getTime() - now.getTime();
+
+    // 节假日期间
+    if (status.isHolidayPeriod) {
+      return {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        total: 0,
+        isHoliday: true,
+        isToday: status.isToday,
+        phase: 'celebration',
+      };
+    }
 
     if (diff <= 0) {
       return {
@@ -31,7 +69,8 @@ export function useCountdown(overrideTargetDate = null) {
         minutes: 0,
         seconds: 0,
         total: 0,
-        isNewYear: true,
+        isHoliday: true,
+        isToday: true,
         phase: 'celebration',
       };
     }
@@ -74,7 +113,8 @@ export function useCountdown(overrideTargetDate = null) {
       minutes: Math.floor((diff / (1000 * 60)) % 60),
       seconds: Math.floor((diff / 1000) % 60),
       total: diff,
-      isNewYear: false,
+      isHoliday: false,
+      isToday: false,
       phase,
     };
   }, [targetDate]);
@@ -87,5 +127,10 @@ export function useCountdown(overrideTargetDate = null) {
     return () => clearInterval(timer);
   }, [calculateTimeLeft]);
 
-  return timeLeft;
+  return {
+    ...timeLeft,
+    holiday,
+    isQingming: holiday.id === 'qingming',
+    targetYear: targetDate.getFullYear(),
+  };
 }

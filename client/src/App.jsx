@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useCountdown, useBlessings } from './hooks';
-import { TARGET_YEAR, BACKGROUND_GRADIENTS } from './constants';
+import { BACKGROUND_GRADIENTS } from './constants';
 import {
   Countdown,
   ParticleCanvas,
@@ -10,11 +10,30 @@ import {
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3002';
 
+// 清明节特殊背景渐变
+const QINGMING_GRADIENTS = {
+  normal: 'from-slate-800 via-gray-800 to-slate-900',
+  day10: 'from-slate-800 via-gray-800 to-slate-900',
+  day9: 'from-slate-800 via-gray-800 to-slate-900',
+  day8: 'from-slate-800 via-gray-800 to-slate-900',
+  day7: 'from-slate-800 via-gray-800 to-slate-900',
+  day6: 'from-slate-800 via-gray-800 to-slate-900',
+  day5: 'from-slate-800 via-gray-700 to-slate-900',
+  day4: 'from-slate-800 via-gray-700 to-slate-900',
+  day3: 'from-slate-700 via-gray-700 to-slate-800',
+  day2: 'from-slate-700 via-gray-600 to-slate-800',
+  day1: 'from-slate-700 via-gray-600 to-slate-800',
+  lastHour: 'from-slate-700 via-gray-600 to-slate-800',
+  lastMinute: 'from-slate-600 via-gray-600 to-slate-700',
+  lastTenSeconds: 'from-slate-600 via-gray-500 to-slate-700',
+  celebration: 'from-slate-600 via-gray-500 to-slate-700',
+};
+
 function App() {
   const [debugTargetDate, setDebugTargetDate] = useState(null);
   const [showHelp, setShowHelp] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
-  const timeLeft = useCountdown(debugTargetDate);
+  const { holiday, isQingming, ...timeLeft } = useCountdown(debugTargetDate);
   const { blessings, loading, error, submitBlessing, clearError } = useBlessings(timeLeft.phase);
 
   // Page mount animation trigger
@@ -43,10 +62,11 @@ function App() {
     return () => window.removeEventListener('keydown', handleEsc);
   }, []);
 
-  // Background gradient based on phase
+  // Background gradient based on phase and holiday
   const bgGradient = useMemo(() => {
-    return BACKGROUND_GRADIENTS[timeLeft.phase] || BACKGROUND_GRADIENTS.normal;
-  }, [timeLeft.phase]);
+    const gradients = isQingming ? QINGMING_GRADIENTS : BACKGROUND_GRADIENTS;
+    return gradients[timeLeft.phase] || gradients.normal;
+  }, [timeLeft.phase, isQingming]);
 
   const handleBlessingClick = useCallback((blessing) => {
     console.log('Blessing clicked:', blessing.text);
@@ -57,7 +77,8 @@ function App() {
   }, []);
 
   return (
-    <div className={`relative min-h-dvh w-full flex flex-col items-center overflow-hidden bg-gradient-to-b ${bgGradient} ${isMounted ? 'bg-grainy' : ''} transition-all duration-[3000ms] ease-in-out ${timeLeft.phase === 'lastTenSeconds' ? 'animate-bg-shimmer' : ''}`}>
+    <div className={`relative min-h-dvh w-full flex flex-col items-center overflow-hidden bg-gradient-to-b ${bgGradient} ${isMounted ? 'bg-grainy' : ''} transition-all duration-[3000ms] ease-in-out ${timeLeft.phase === 'lastTenSeconds' && !isQingming ? 'animate-bg-shimmer' : ''}`}>
+
 
       {/* Ambient background layers - Reduced opacity for better text readability */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -118,13 +139,13 @@ function App() {
       {/* Main Content */}
       <main className="flex-1 w-full flex flex-col items-center justify-center relative">
         <div className={`relative z-20 transition-all duration-700 ${isMounted ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
-          <Countdown timeLeft={timeLeft} />
+          <Countdown timeLeft={timeLeft} holiday={holiday} isQingming={isQingming} />
         </div>
       </main>
 
       {/* Footer / Input Area */}
       <footer className={`w-full flex justify-center pb-8 z-20 transition-all duration-700 ${isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '200ms' }}>
-        <BlessingInput onSubmit={submitBlessing} loading={loading} error={error} onClearError={clearError} />
+        <BlessingInput onSubmit={submitBlessing} loading={loading} error={error} onClearError={clearError} holiday={holiday} />
       </footer>
 
       {/* Debug Button - 仅开发环境显示 */}

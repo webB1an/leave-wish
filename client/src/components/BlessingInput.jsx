@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 
-export function BlessingInput({ onSubmit, loading, error, onClearError }) {
+export function BlessingInput({ onSubmit, loading, error, onClearError, holiday }) {
   const [text, setText] = useState('');
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
@@ -10,6 +10,17 @@ export function BlessingInput({ onSubmit, loading, error, onClearError }) {
 
   const charCount = text.trim().length;
   const charColor = charCount > 16 ? 'text-rose-400' : charCount > 12 ? 'text-yellow-400' : 'text-white/60';
+
+  // 根据节日生成 placeholder
+  const placeholder = useMemo(() => {
+    if (!holiday) return '写下你的祝福...';
+    const holidayName = holiday.name || '节日';
+    // 清明节特殊措辞
+    if (holiday.id === 'qingming') {
+      return '写下你的思念与祝愿...';
+    }
+    return `写下你的${holidayName}祝福...`;
+  }, [holiday]);
 
   useEffect(() => {
     if (error) {
@@ -67,7 +78,7 @@ export function BlessingInput({ onSubmit, loading, error, onClearError }) {
             onChange={(e) => setText(e.target.value)}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder="写下你的新年祝福..."
+            placeholder={placeholder}
             maxLength={20}
             className="relative w-full bg-black/40 hover:bg-black/50 transition-all duration-300 backdrop-blur-lg
               border border-white/15 hover:border-yellow-400/40 focus:border-yellow-400/60
