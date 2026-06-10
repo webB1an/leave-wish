@@ -58,3 +58,21 @@ export const FIREWORK_COLORS = [
   '#FF1493', // DeepPink
   '#7B68EE', // MediumSlateBlue
 ];
+
+// Star colors for ambient background (日常浮动星星)
+export const STAR_COLORS = [
+  '#FFFFFF', // White
+  '#FFE4B5', // Moccasin (warm white)
+  '#E6E6FA', // Lavender (cool white)
+  '#FFFACD', // LemonChiffon (soft yellow)
+  '#B0E0E6', // PowderBlue
+  '#DDA0DD', // Plum (soft purple)
+];
+
+// Meteor colors (流星)
+export const METEOR_COLORS = [
+  '#FFFFFF', // White core
+  '#87CEEB', // SkyBlue
+  '#FFD700', // Gold
+  '#E0FFFF', // LightCyan
+];

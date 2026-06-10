@@ -126,12 +126,10 @@ function App() {
         <div className="relative inline-block">
           <div className="absolute -inset-6 bg-black/40 rounded-3xl blur-2xl opacity-60" />
           <div className="flex items-center justify-center gap-4 relative">
-            <span className="hidden md:block w-24 h-px bg-gradient-to-r from-transparent via-yellow-400 to-transparent opacity-70 animate-sparkle" style={{ animationDelay: '0.5s' }} />
             <h2 className="text-white text-lg sm:text-xl font-display font-medium tracking-[0.3em] uppercase relative drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
               留句祝福
               <span className="absolute inset-0 -z-10 text-yellow-400 opacity-30 blur-md animate-breathe" style={{ filter: 'blur(8px)' }}>留句祝福</span>
             </h2>
-            <span className="hidden md:block w-24 h-px bg-gradient-to-r from-transparent via-yellow-400 to-transparent opacity-70 animate-sparkle" style={{ animationDelay: '1s' }} />
           </div>
         </div>
       </header>
